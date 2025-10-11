@@ -22,7 +22,7 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-400 via-pink-300 to-purple-400 px-4">
+    <div className=" min-h-screen w-screen flex justify-center items-center bg-gradient-to-br from-indigo-500 via-pink-400 to-violet-500 overflow-y-auto py-10">
       <div className="w-full max-w-lg bg-white/70 backdrop-blur-lg shadow-2xl rounded-2xl p-8">
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-2">
           Join <span className="text-indigo-600">ShelterConnect</span>

@@ -94,7 +94,7 @@ const LandingPage = () => {
             Bridging the gap between those in need and those who can help — with smart, location-based shelter listings.
           </p>
           <div className="flex justify-center md:justify-start gap-4 mt-6">
-            <Link to="/register">
+            <Link to="/signup">
               <button className="px-7 py-3 bg-gradient-to-br from-indigo-700 to-violet-700 text-white font-semibold rounded-2xl shadow-md hover:opacity-90 transition">
                 Get Started
               </button>
