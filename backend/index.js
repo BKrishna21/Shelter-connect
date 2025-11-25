@@ -1,3 +1,5 @@
+
+
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -5,9 +7,15 @@ import cookieParser from "cookie-parser";
 
 import connectDB from "./db.js";
 import authRoutes from "./routes/authroutes.js";
+import shelterRoutes from "./routes/shelterroutes.js";
+import seekerRoutes from "./routes/seekerroutes.js";
+import organisationRoutes from "./routes/organizationroutes.js";
 
+dotenv.config({
+  path: './.env',
+  override: true,
+});
 
-dotenv.config({ quiet: true });
 const app = express();
 
 // Middleware
@@ -21,12 +29,17 @@ app.use(cookieParser());
 // Connect MongoDB
 connectDB();
 
-// Basic route
+
 app.get("/", (req, res) => {
   res.send("Shelter Connect Backend is running...");
 });
 
+// API Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/shelters", shelterRoutes);
+app.use("/api/seeker", seekerRoutes);
+app.use("/api/organisations", organisationRoutes); 
+
 
 app.use((err, req, res, next) => {
   console.error("Unhandled error:", err);

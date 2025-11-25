@@ -1,3 +1,6 @@
+
+
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/usermodel.js";
@@ -21,15 +24,36 @@ const createToken = (user) => {
 // POST /api/auth/register
 export const register = async (req, res) => {
   try {
-    const { name, email, password, role = "seeker", organisationName, location, contact } = req.body;
+    const {
+      name,
+      email,
+      password,
+      role = "seeker",
+      organisationName,
+      location,
+      contact,
+      lat,
+      lng,
+    } = req.body;
+
+    console.log("Logged in user role in login page:", role);
 
     if (!name || !email || !password) {
-      return res.status(400).json({ message: "Name, email and password are required" });
+      return res.status(400).json({ message: "Name, email, and password are required" });
     }
 
     const existing = await User.findOne({ email });
     if (existing) {
       return res.status(409).json({ message: "Email already in use" });
+    }
+
+    // Validate org fields
+    if (role === "organisation") {
+      if (!organisationName || !location || lat == null || lng == null) {
+        return res.status(400).json({
+          message: "Organisation must include organisationName, location, lat, and lng",
+        });
+      }
     }
 
     const salt = await bcrypt.genSalt(SALT_ROUNDS);
@@ -46,13 +70,13 @@ export const register = async (req, res) => {
     if (role === "organisation") {
       userData.organisationName = organisationName;
       userData.location = location;
+      userData.lat = lat;
+      userData.lng = lng;
     }
 
     const user = await User.create(userData);
-
     const token = createToken(user);
 
-    // Return basic profile and token
     res.status(201).json({
       message: "User registered",
       user: {
@@ -103,7 +127,6 @@ export const login = async (req, res) => {
 // GET /api/auth/me
 export const getMe = async (req, res) => {
   try {
-    // req.user set by protect middleware
     const user = await User.findById(req.user.id).select("-password");
     if (!user) return res.status(404).json({ message: "User not found" });
     res.json({ user });

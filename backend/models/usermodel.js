@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
@@ -11,11 +12,14 @@ const userSchema = new mongoose.Schema(
       default: "seeker",
     },
     contact: { type: String },
-    // organisation-specific fields (optional)
+
+    // Organisation-specific fields
     organisationName: { type: String },
     location: { type: String },
 
-    // Add other profile fields as needed, e.g., verified, profileImageUrl, etc.
+    // 📍 Geo-coordinates (only used if role === 'organisation')
+    lat: { type: Number },
+    lng: { type: Number },
   },
   { timestamps: true }
 );
